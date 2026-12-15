@@ -15,10 +15,13 @@ ENTRY = (
 
 
 def main() -> None:
-    # Gate guard: one sentence, 1-200 UTF-8 characters, not whitespace-only.
+    # Gate guard: one sentence, 1-200 UTF-8 characters, not whitespace-only,
+    # no line breaks, and it must read as a late excuse offered on arrival.
     assert 1 <= len(ENTRY) <= 200
     assert ENTRY.strip() == ENTRY and ENTRY.strip()
+    assert "\n" not in ENTRY and "\r" not in ENTRY
     assert ENTRY.endswith(".") and ENTRY.count(".") == 1
+    assert ENTRY.startswith("Sorry I'm late")
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
     os.makedirs(output_dir, exist_ok=True)
     path = os.path.join(output_dir, "entry.txt")
